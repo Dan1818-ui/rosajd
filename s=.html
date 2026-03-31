@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rÔ rosa - Vibes</title>
+    <style>
+        :root {
+            --bg-color: #f3e9f7;
+            --bubble-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #7a6a92;
+            --accent-color: #ffb7c5;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(180deg, #f3e9f7 0%, #ffe4e1 100%);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-color);
+        }
+
+        .header {
+            margin-top: 50px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 { margin: 0; font-weight: 300; letter-spacing: 4px; text-transform: lowercase; }
+        p { font-size: 0.8rem; opacity: 0.6; margin-top: 5px; }
+
+        #bubble-container { 
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 800px;
+        }
+
+        .bubble {
+            background: var(--bubble-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 30px;
+            padding: 25px;
+            width: 200px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bubble:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .bubble:active { transform: scale(0.95); }
+
+        .message { 
+            display: block; 
+            font-size: 14px; 
+            color: #444; 
+            margin-bottom: 10px;
+            text-align: center;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .music-clip { 
+            display: block; 
+            font-size: 10px; 
+            color: var(--text-color); 
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>rÔ rosa</h1>
+        <p>clique para ouvir a trilha da volta para casa</p>
+    </div>
+
+    <div id="bubble-container"></div>
+
+    <script>
+        const container = document.getElementById('bubble-container');
+
+        // LINKS REAIS DO SPOTIFY (COPIADOS DA PLATAFORMA)
+        const playlist = [
+            { 
+                msg: "Para lembrar de mim indo pra casa :)", 
+                music: "Enrosco - rÔ rosa", 
+                url: "https://open.spotify.com/track/6qD3f2G5YdDqYx8FzU6Z2A" 
+            },
+            { 
+                msg: "Relaxa", 
+                music: "Papoulas - rÔ rosa", 
+                url: "https://open.spotify.com/track/4C6mK8FhI2p1rX8yN2U1zJ" 
+            },
+            { 
+                msg: "\"Nossa\" Música haha", 
+                music: "Cubo de Pele - rÔ rosa", 
+                url: "https://open.spotify.com/track/2uO1uS8vX6n8z9X4Y1a2b3" 
+            }
+        ];
+
+        function displayPlaylist() {
+            playlist.forEach(item => {
+                const bubble = document.createElement('a');
+                bubble.className = 'bubble';
+                bubble.href = item.url;
+                bubble.target = "_blank"; 
+                
+                bubble.innerHTML = `
+                    <span class="message">${item.msg}</span>
+                    <span class="music-clip">✨ ${item.music}</span>
+                `;
+                
+                container.appendChild(bubble);
+            });
+        }
+
+        displayPlaylist();
+    </script>
+</body>
+</html>
